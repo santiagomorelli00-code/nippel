@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitwirkungspflichten SGB I §§ 60–66 | RA Nippel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson:#8B0000; --cl:#a31515;
+  --gold:#c9a96e;
+  --white:#fff; --off:#f8f5f0; --off2:#f2ede6;
+  --dark:#1a1a1a; --mid:#3a3a3a; --gray:#6b6b6b; --lg:#e4ddd4;
+  --green:#2a5c3f; --amber:#b5500a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;font-size:15px;}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(255,255,255,.97);border-bottom:1px solid rgba(139,0,0,.1);z-index:999;backdrop-filter:blur(12px);box-shadow:0 1px 24px rgba(0,0,0,.05);}
+.topbar-logo{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--dark);letter-spacing:.08em;text-decoration:none;text-transform:uppercase;}
+.topbar-trail{display:flex;align-items:center;gap:7px;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);flex-wrap:wrap;}
+.topbar-trail a{color:var(--crimson);text-decoration:none;transition:color .2s;white-space:nowrap;}
+.topbar-trail a:hover{color:var(--cl);}
+.topbar-trail span{opacity:.35;}
+
+/* ── HERO – article style ── */
+.hero{margin-top:64px;background:var(--dark);position:relative;overflow:hidden;padding:70px 90px 60px 90px;}
+.hero::before{content:'';position:absolute;left:60px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,169,110,.45) 25%,rgba(201,169,110,.45) 75%,transparent);}
+.hero-bg{position:absolute;right:-40px;bottom:-60px;font-family:'Cormorant Garamond',serif;font-size:20vw;font-weight:700;line-height:1;color:rgba(255,255,255,.03);pointer-events:none;user-select:none;white-space:nowrap;}
+.hero-inner{position:relative;z-index:2;max-width:820px;}
+.hero-breadcrumb{font-size:.55rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.hero-breadcrumb span{opacity:.5;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,3rem);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:20px;}
+.hero-title em{font-style:italic;color:rgba(255,255,255,.55);}
+.hero-summary{font-size:.82rem;line-height:1.95;color:rgba(255,255,255,.65);border-left:2px solid var(--gold);padding-left:20px;margin-bottom:28px;}
+.hero-summary strong{color:var(--white);}
+.hero-meta{display:flex;align-items:center;gap:24px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.hero-meta a{color:rgba(201,169,110,.7);text-decoration:none;}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:1280px;margin:0 auto;padding:80px 60px;display:grid;grid-template-columns:1fr 280px;gap:70px;align-items:start;}
+
+/* ── MAIN CONTENT ── */
+.article{}
+
+/* Chapter */
+.chapter{margin-bottom:72px;padding-bottom:72px;border-bottom:1px solid var(--lg);}
+.chapter:last-child{border-bottom:none;margin-bottom:0;}
+.ch-header{display:flex;align-items:baseline;gap:18px;margin-bottom:26px;}
+.ch-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(139,0,0,.13);line-height:1;flex-shrink:0;}
+.ch-titles .ch-kicker{font-size:.54rem;letter-spacing:.42em;text-transform:uppercase;color:var(--crimson);margin-bottom:4px;}
+.ch-titles .ch-title{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;color:var(--dark);}
+
+/* Paragraph text */
+.p{font-size:.82rem;line-height:2.05;color:var(--gray);margin-bottom:16px;}
+.p strong{color:var(--mid);font-weight:600;}
+.p a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,0,0,.2);transition:border-color .2s;}
+.p a:hover{border-color:var(--crimson);}
+.p em{font-style:italic;}
+
+/* Summary box (Kurz erklärt) */
+.summary-box{background:var(--off);border-left:3px solid var(--crimson);padding:24px 28px;margin-bottom:32px;}
+.summary-box-label{font-size:.54rem;letter-spacing:.42em;text-transform:uppercase;color:var(--crimson);margin-bottom:12px;}
+.summary-box p{font-size:.8rem;line-height:1.9;color:var(--mid);}
+.summary-box p strong{color:var(--dark);}
+.summary-box p a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,0,0,.2);}
+.summary-box p a:hover{border-color:var(--crimson);}
+
+/* Bullet list – §§ */
+.para-list{margin:16px 0 24px 0;display:flex;flex-direction:column;gap:3px;}
+.para-list li{display:flex;align-items:baseline;gap:10px;font-size:.8rem;line-height:1.7;color:var(--gray);padding:10px 14px;background:var(--off);border-left:2px solid transparent;transition:border-color .25s;}
+.para-list li:hover{border-color:var(--crimson);}
+.para-list li::before{content:'§';font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(139,0,0,.4);flex-shrink:0;}
+.para-list li strong{color:var(--mid);}
+.para-list li a{color:var(--crimson);text-decoration:none;}
+
+/* Practice note (Praxis-Hinweis) */
+.practice-note{background:var(--dark);padding:22px 26px;margin:24px 0;position:relative;}
+.practice-note-label{font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.practice-note ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.practice-note ul li{font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.72);padding-left:16px;position:relative;}
+.practice-note ul li::before{content:'–';position:absolute;left:0;color:var(--gold);}
+
+/* Detail text (Ausführlich) */
+.detail{background:var(--off2);border-top:1px solid var(--lg);padding:22px 26px;margin-top:-1px;margin-bottom:24px;}
+.detail-label{font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gray);margin-bottom:12px;}
+.detail p{font-size:.79rem;line-height:1.95;color:var(--mid);}
+.detail p+p{margin-top:10px;}
+.detail p a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,0,0,.2);}
+
+/* Special: Aufwendungsersatz sub-box */
+.refund-box{margin-top:18px;padding:18px 22px;background:var(--white);border:1px solid var(--lg);border-left:3px solid var(--gold);}
+.refund-box-title{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+.refund-box p{font-size:.78rem;line-height:1.85;color:var(--mid);}
+.refund-box ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:4px;}
+.refund-box ul li{font-size:.77rem;color:var(--gray);padding-left:14px;position:relative;}
+.refund-box ul li::before{content:'→';position:absolute;left:0;font-size:.65rem;color:var(--crimson);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:3px;margin-top:8px;}
+.faq-item{border-left:2px solid var(--lg);transition:border-color .2s;}
+.faq-item:hover{border-color:var(--crimson);}
+.faq-q{padding:14px 18px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:var(--dark);display:flex;justify-content:space-between;align-items:center;user-select:none;}
+.faq-q .faq-icon{font-style:normal;font-family:'Montserrat',sans-serif;font-size:.65rem;color:var(--crimson);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{font-size:.8rem;line-height:1.95;color:var(--gray);padding:0 18px 16px 18px;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-a a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,0,0,.2);}
+
+/* Comments */
+.comments-section{margin-top:70px;padding-top:50px;border-top:1px solid var(--lg);}
+.comments-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--dark);margin-bottom:6px;}
+.comments-sub{font-size:.7rem;color:var(--gray);letter-spacing:.1em;margin-bottom:36px;}
+.comment{display:grid;grid-template-columns:44px 1fr;gap:16px;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--lg);}
+.comment:last-child{border-bottom:none;}
+.comment.reply{margin-left:60px;}
+.comment-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;flex-shrink:0;}
+.comment-avatar.user{background:var(--off2);color:var(--crimson);}
+.comment-avatar.ra{background:var(--crimson);color:var(--white);}
+.comment-body{}
+.comment-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.comment-name{font-size:.72rem;font-weight:600;color:var(--dark);letter-spacing:.05em;}
+.comment-name.ra-name{color:var(--crimson);}
+.comment-date{font-size:.62rem;color:var(--gray);}
+.comment-text{font-size:.79rem;line-height:1.9;color:var(--gray);}
+.comment-text p+p{margin-top:8px;}
+.comment-text a{color:var(--crimson);text-decoration:none;border-bottom:1px solid rgba(139,0,0,.2);}
+.comment-badge{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;padding:3px 8px;background:var(--crimson);color:var(--white);}
+
+/* Related articles */
+.related-cards{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:16px;}
+.related-card{display:block;padding:18px 20px;background:var(--off);border-top:2px solid transparent;text-decoration:none;transition:border-color .25s,background .25s;}
+.related-card:hover{border-color:var(--crimson);background:var(--white);}
+.related-card-title{font-size:.78rem;font-weight:500;color:var(--dark);line-height:1.4;margin-bottom:6px;transition:color .2s;}
+.related-card:hover .related-card-title{color:var(--crimson);}
+.related-card-desc{font-size:.67rem;line-height:1.6;color:var(--gray);}
+.related-card-more{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);opacity:.7;transition:opacity .2s;}
+.related-card:hover .related-card-more{opacity:1;}
+
+/* Law references strip */
+.law-strip{background:var(--off);padding:18px 22px;margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.law-strip-label{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);flex-shrink:0;margin-right:6px;}
+.law-ref{font-size:.72rem;color:var(--crimson);text-decoration:none;padding:4px 10px;border:1px solid rgba(139,0,0,.2);transition:background .2s,border-color .2s;}
+.law-ref:hover{background:var(--crimson);color:var(--white);border-color:var(--crimson);}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:84px;display:flex;flex-direction:column;gap:0;}
+.sb-toc{background:var(--off);padding:22px;margin-bottom:3px;}
+.sb-toc-label{font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--crimson);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--lg);}
+.sb-toc-list{list-style:none;display:flex;flex-direction:column;gap:1px;}
+.sb-toc-list a{display:flex;align-items:baseline;gap:8px;padding:9px 10px;font-size:.7rem;line-height:1.3;color:var(--gray);text-decoration:none;border-left:2px solid transparent;transition:color .2s,border-color .2s,background .2s;}
+.sb-toc-list a .n{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:rgba(139,0,0,.3);flex-shrink:0;}
+.sb-toc-list a:hover,.sb-toc-list a.active{color:var(--crimson);border-color:var(--crimson);background:rgba(139,0,0,.04);}
+.sb-nav-box{background:var(--off2);padding:22px;margin-bottom:3px;}
+.sb-nav-label{font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gray);margin-bottom:12px;}
+.sb-nav-links{display:flex;flex-direction:column;gap:2px;}
+.sb-nav-links a{font-size:.68rem;color:var(--gray);text-decoration:none;padding:7px 10px;border-left:2px solid transparent;transition:color .2s,border-color .2s;}
+.sb-nav-links a:hover{color:var(--crimson);border-color:var(--crimson);}
+.sb-cta{background:var(--dark);padding:22px;}
+.sb-cta-gold{font-size:.52rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.sb-cta p{font-size:.7rem;line-height:1.75;color:rgba(255,255,255,.55);margin-bottom:14px;}
+.sb-cta a{display:block;padding:11px 16px;background:var(--crimson);color:var(--white);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background .3s;}
+.sb-cta a:hover{background:var(--cl);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}
+
+/* FOOTER */
+footer{background:var(--dark);padding:40px 90px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.f-brand{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white);letter-spacing:.08em;text-transform:uppercase;}
+.f-sub{font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase;margin-top:4px;}
+.f-links{display:flex;gap:24px;flex-wrap:wrap;}
+.f-links a{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .25s;}
+.f-links a:hover{color:var(--gold);}
+
+@media(max-width:1000px){
+  .topbar{padding:0 20px;}
+  .hero{padding:50px 24px 44px 36px;}
+  .page-wrap{grid-template-columns:1fr;padding:50px 24px;gap:40px;}
+  .sidebar{position:static;}
+  .related-cards{grid-template-columns:1fr;}
+  .comment.reply{margin-left:20px;}
+  footer{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">Rechtsanwalt Sönke Nippel</a>
+  <div class="topbar-trail">
+    <a href="sozialrecht.html">Sozialrecht</a><span>/</span>
+    <a href="allgemeines-sozialrecht.html">Allgemeines Sozialrecht</a><span>/</span>
+    <a href="allgemeines-sozialrecht.html#sgb-i">SGB I</a><span>/</span>
+    <span style="color:var(--dark)">Mitwirkungspflichten</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">§§</div>
+  <div class="hero-inner">
+    <div class="hero-breadcrumb">
+      Beitrag <span>·</span> SGB I – Allgemeiner Teil
+    </div>
+    <h1 class="hero-title">Mitwirkungspflichten nach dem SGB I –<br><em>§§ 60 bis 66 SGB I einfach erklärt</em></h1>
+    <p class="hero-summary">
+      Im Sozialrecht gilt die <strong>Amtsermittlung</strong> (§ 20 SGB X, § 103 SGG). Daneben treffen Leistungsberechtigte <strong>Mitwirkungspflichten</strong> zur Sachverhaltsaufklärung nach den Vorschriften der §§ 60–64 SGB I. Grenzen setzt § 65 SGB I. Bei fehlender Mitwirkung drohen <strong>Versagung oder Entziehung</strong> von Leistungen nach § 66 SGB I (faktisch Kürzung/Streichung). <strong>Aufwendungsersatz</strong> regelt § 65a SGB I.
+    </p>
+    <div class="hero-meta">
+      <span>Beitrag vom 14.10.2015</span>
+      <span>·</span>
+      <span>Aktualisiert am 24.10.2025</span>
+      <span>·</span>
+      <a href="allgemeines-sozialrecht.html#sgb-i">Einführung SGB I</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-wrap">
+  <article class="article">
+
+    <!-- ── 1. Regelungen ── -->
+    <div class="chapter reveal" id="regelungen">
+      <div class="ch-header">
+        <div class="ch-num">1</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">Systematik</p>
+          <h2 class="ch-title">Wo sind die Mitwirkungspflichten geregelt?</h2>
+        </div>
+      </div>
+      <p class="p">Die <strong>allgemeinen Pflichten</strong> stehen in den §§ 60–64 SGB I (Leistungsverfahren – gelten auch im Erstattungsverfahren). Die Amtsermittlung bleibt bestehen (<a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-20-sgb-x/" target="_blank">§ 20 SGB X</a>, <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-103-sgg/" target="_blank">§ 103 SGG</a>). Spezialvorschriften zur Mitwirkung gibt es z. B. im SGB II/SGB IV.</p>
+    </div>
+
+    <!-- ── 2. Mitwirkungspflichten ── -->
+    <div class="chapter reveal d1" id="mitwirkungspflichten">
+      <div class="ch-header">
+        <div class="ch-num">2</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">Überblick</p>
+          <h2 class="ch-title">Welche Mitwirkungspflichten kennt das SGB I?</h2>
+        </div>
+      </div>
+
+      <ul class="para-list">
+        <li><strong>Tatsachenangabe</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-60-sgb-i/" target="_blank">§ 60 SGB I</a></li>
+        <li><strong>Persönliches Erscheinen</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-61-sgb-i/" target="_blank">§ 61 SGB I</a></li>
+        <li><strong>Untersuchungen</strong> (ärztlich/psychologisch) – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-62-sgb-i/" target="_blank">§ 62 SGB I</a></li>
+        <li><strong>Heilbehandlung</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-63-sgb-i/" target="_blank">§ 63 SGB I</a></li>
+        <li><strong>Teilhabe / berufsfördernde Maßnahmen</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-64-sgb-i/" target="_blank">§ 64 SGB I</a></li>
+      </ul>
+
+      <div class="practice-note">
+        <p class="practice-note-label">Praxis-Hinweis</p>
+        <ul>
+          <li>Mitwirkung betrifft nur <em>leistungserhebliche</em> Tatsachen.</li>
+          <li>Drittauskunft setzt <em>Einwilligung</em> oder gesetzliche Grundlage voraus.</li>
+          <li>Untersuchungen/Behandlungen sind nur erforderlich, wenn <em>notwendig</em> und nicht anders aufklärbar.</li>
+        </ul>
+      </div>
+
+      <div class="detail">
+        <p class="detail-label">Ausführlich</p>
+        <p>Nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-60-sgb-i/" target="_blank">§ 60 SGB I</a> muss derjenige, der Sozialleistungen beantragt oder erhält, alle erheblichen Tatsachen angeben und Änderungen unverzüglich mitteilen. Außerdem sind Beweismittel zu benennen und auf Verlangen Urkunden vorzulegen oder einer Drittauskunft zuzustimmen.</p>
+        <p><a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-61-sgb-i/" target="_blank">§ 61 SGB I</a> enthält die Pflicht zum persönlichen Erscheinen, soweit dies zur Entscheidung erforderlich ist. Die Gesetzesbegründung hebt hervor, dass schriftliche Verfahren oft nicht ausreichen (BT-Drs. 7/868 vom 27. Juni 1973).</p>
+        <p><a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-62-sgb-i/" target="_blank">§ 62 SGB I</a> erlaubt ärztliche oder psychologische Untersuchungen, wenn entscheidungserhebliche Tatsachen nicht auf andere Weise – etwa durch ärztliche Atteste – aufgeklärt werden können (BT-Drs. 7/868, S. 33).</p>
+        <p>Nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-63-sgb-i/" target="_blank">§ 63 SGB I</a> besteht die Pflicht, sich einer zumutbaren und erfolgversprechenden Heilbehandlung zu unterziehen. <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-64-sgb-i/" target="_blank">§ 64 SGB I</a> erstreckt diese Grundsätze auf berufsfördernde Maßnahmen (z. B. Umschulungen oder Fortbildungen), ebenfalls gestützt auf die Gesetzesmaterialien (BT-Drs. 7/868, S. 33).</p>
+      </div>
+    </div>
+
+    <!-- ── 3. Grenzen ── -->
+    <div class="chapter reveal" id="geltungsbereich">
+      <div class="ch-header">
+        <div class="ch-num">3</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">§ 65 SGB I</p>
+          <h2 class="ch-title">Gelten Mitwirkungspflichten grenzenlos?</h2>
+        </div>
+      </div>
+
+      <ul class="para-list">
+        <li><strong>Angemessenheit & Zumutbarkeit</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 1 Nr. 1 SGB I</a></li>
+        <li><strong>Wichtiger Grund</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 1 Nr. 2 SGB I</a></li>
+        <li><strong>Selbstbeschaffung durch den Leistungsträger</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 1 Nr. 3 SGB I</a></li>
+        <li><strong>Gesundheitsgefahren</strong> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 2 SGB I</a></li>
+      </ul>
+
+      <div class="practice-note">
+        <p class="practice-note-label">Praxis-Hinweis</p>
+        <ul>
+          <li>Keine Mitwirkung, wenn Aufwand unverhältnismäßig zur Leistung steht.</li>
+          <li>Zumutbarkeit ist im Einzelfall zu prüfen (Alter, Gesundheit, Belastung).</li>
+          <li>Untersuchungen/Behandlungen dürfen nicht mit erheblichen Risiken verbunden sein.</li>
+        </ul>
+      </div>
+
+      <div class="detail">
+        <p class="detail-label">Ausführlich</p>
+        <p>Die Mitwirkungspflichten nach den §§ 60–64 SGB I sind durch <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 SGB I</a> begrenzt. Danach besteht keine Pflicht, wenn die Erfüllung in keinem angemessenen Verhältnis zur beanspruchten Sozialleistung steht oder aus wichtigem Grund unzumutbar wäre.</p>
+        <p>Ebenso entfällt die Pflicht, wenn der Leistungsträger die erforderlichen Kenntnisse mit geringerem Aufwand selbst erlangen könnte (<a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 1 Nr. 3 SGB I</a>).</p>
+        <p>Nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 2 SGB I</a> sind Untersuchungen oder Behandlungen unzulässig, wenn damit eine erhebliche Gefahr für Leben oder Gesundheit verbunden sein kann. Die Grenzen stellen sicher, dass das Gebot der Amtsermittlung nicht zu unbilligen Belastungen der Leistungsberechtigten führt.</p>
+      </div>
+    </div>
+
+    <!-- ── 4. Folgen ── -->
+    <div class="chapter reveal d1" id="folgen">
+      <div class="ch-header">
+        <div class="ch-num">4</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">§ 66 SGB I</p>
+          <h2 class="ch-title">Rechtsfolgen bei fehlender Mitwirkung</h2>
+        </div>
+      </div>
+
+      <ul class="para-list">
+        <li><strong>Versagung oder Entziehung</strong> von Leistungen – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank">§ 66 Abs. 1 SGB I</a></li>
+        <li><strong>Voraussetzung:</strong> schriftliche Rechtsfolgenbelehrung – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank">§ 66 Abs. 3 SGB I</a></li>
+        <li><strong>Nachholbarkeit:</strong> angemessene Frist muss eingeräumt werden</li>
+        <li><strong>Rechtswidrigkeit,</strong> wenn Belehrung unklar oder unvollständig</li>
+      </ul>
+
+      <div class="practice-note">
+        <p class="practice-note-label">Praxis-Hinweis</p>
+        <ul>
+          <li>Keine Leistungskürzung ohne vorherige, klare Belehrung.</li>
+          <li>Die Mitwirkung muss für die Sachaufklärung erheblich sein.</li>
+          <li>Versagung/Entziehung ist das letzte Mittel – Verhältnismäßigkeit beachten.</li>
+        </ul>
+      </div>
+
+      <div class="detail">
+        <p class="detail-label">Ausführlich</p>
+        <p>Nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank">§ 66 SGB I</a> kann die Sozialleistung ganz oder teilweise versagt oder entzogen werden, wenn der Berechtigte seinen Mitwirkungspflichten nicht nachkommt. Voraussetzung ist stets, dass die Mitwirkung für die Aufklärung des Sachverhalts erheblich ist und eine vorherige schriftliche Belehrung über die Rechtsfolgen erteilt wurde.</p>
+        <p>Die Rechtsfolgenbelehrung nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank">§ 66 Abs. 3 SGB I</a> muss klar, verständlich und vollständig sein. Fehlt eine angemessene Frist zur Nachholung, ist die Maßnahme rechtswidrig. Damit soll sichergestellt werden, dass der Leistungsberechtigte erkennen kann, welche Mitwirkung verlangt wird, und ihm real die Möglichkeit zur Nachholung gegeben ist.</p>
+      </div>
+
+      <p style="font-size:.78rem;font-weight:600;color:var(--mid);margin-bottom:10px;">Vertiefung zu den Folgen der Verletzung einer Mitwirkungspflicht:</p>
+      <div class="related-cards">
+        <a href="https://rechtsanwalt-und-sozialrecht.de/mitwirkungspflichtverletzung/" target="_blank" class="related-card">
+          <p class="related-card-title">Folgen fehlender Mitwirkung (§ 66 SGB I) – Voraussetzungen & Rechtsschutz</p>
+          <p class="related-card-desc">Wann darf die Behörde Leistungen nach § 66 SGB I versagen/entziehen? Voraussetzungen, Hinweis- und Fristsetzung, Rechtsfolgen und Rechtsschutz einfach erklärt.</p>
+          <span class="related-card-more">Beitrag lesen →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── 5. Aufwendungsersatz ── -->
+    <div class="chapter reveal" id="aufwendungen">
+      <div class="ch-header">
+        <div class="ch-num">5</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">§ 65a SGB I</p>
+          <h2 class="ch-title">Aufwendungsersatz (§ 65a SGB I)</h2>
+        </div>
+      </div>
+
+      <ul class="para-list">
+        <li><strong>Anspruch</strong> auf Aufwendungsersatz – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-a-sgb-i/" target="_blank">§ 65a Abs. 1 SGB I</a></li>
+        <li><strong>Voraussetzung:</strong> Mitwirkung nach § 61 SGB I (Erscheinen) oder § 62 SGB I (Untersuchung)</li>
+        <li><strong>Umfang:</strong> notwendige Auslagen + Verdienstausfall</li>
+        <li><strong>Härtefälle:</strong> Ersatz bei persönlichem Erscheinen nur eingeschränkt</li>
+      </ul>
+
+      <div class="practice-note">
+        <p class="practice-note-label">Praxis-Hinweis</p>
+        <ul>
+          <li>Typische Kosten: Fahrt-, Verpflegungs-, Übernachtungskosten.</li>
+          <li>Auch Begleitperson oder Haushaltshilfe kann erstattungsfähig sein.</li>
+          <li>Anspruch besteht nur auf Antrag – nicht automatisch!</li>
+        </ul>
+      </div>
+
+      <div class="detail">
+        <p class="detail-label">Ausführlich</p>
+        <p>Nach <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-a-sgb-i/" target="_blank">§ 65a SGB I</a> kann der Leistungsberechtigte Ersatz seiner notwendigen Aufwendungen beanspruchen, wenn er auf Aufforderung persönlich erscheint oder sich ärztlich untersuchen lässt. Erstattungsfähig sind insbesondere Fahrt- und Übernachtungskosten sowie ein angemessener Verdienstausfall. Bei der Anordnung des persönlichen Erscheinens sollen Kosten nach dem Gesetz nur in <em>Härtefällen</em> ersetzt werden. Damit wird der Grundsatz der Zumutbarkeit abgesichert.</p>
+      </div>
+
+      <div class="refund-box">
+        <p class="refund-box-title">Was ist erstattungsfähig?</p>
+        <p>Wer einem Verlangen nach <strong>§§ 61, 62</strong> nachkommt, kann <strong>notwendige Auslagen</strong> und <strong>Verdienstausfall</strong> erstattet bekommen – § 65a Abs. 1 S. 1 SGB I. Beim <em>persönlichen Erscheinen</em> nur in <em>Härtefällen</em> – § 65a Abs. 1 S. 2 SGB I.</p>
+        <ul>
+          <li>Fahrt-, Verpflegungs-, Übernachtungskosten</li>
+          <li>Kosten für Begleitperson/Haushaltshilfe (bei Erforderlichkeit)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── 6. FAQ ── -->
+    <div class="chapter reveal d1" id="faq">
+      <div class="ch-header">
+        <div class="ch-num">6</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">Schnellübersicht</p>
+          <h2 class="ch-title">Häufige Fragen</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Muss ich jede verlangte Unterlage beibringen?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Nur soweit sie <strong>leistungserheblich</strong>, <strong>zumutbar</strong> und in <strong>angemessenem Verhältnis</strong> steht; sonst greift <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 SGB I</a>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Darf die Behörde immer ärztliche Untersuchungen verlangen?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Nur wenn der Sachverhalt nicht anders aufklärbar ist und keine unzumutbaren Risiken bestehen – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-62-sgb-i/" target="_blank">§ 62 SGB I</a>, <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 2 SGB I</a>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Ohne Mitwirkung sofort Leistung weg?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Nein. Es braucht eine <strong>schriftliche Rechtsfolgenbelehrung</strong> und eine <strong>Frist</strong> zur Nachholung – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank">§ 66 Abs. 3 SGB I</a>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Bekomme ich Kosten ersetzt, wenn ich erscheinen muss?<span class="faq-icon">+</span></div>
+          <div class="faq-a">Ja, für <strong>§§ 61, 62</strong> grundsätzlich Aufwendungsersatz/Verdienstausfall; bei § 61 nur in <em>Härtefällen</em> – <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-a-sgb-i/" target="_blank">§ 65a SGB I</a>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 7. Weiterführendes ── -->
+    <div class="chapter reveal" id="weiteres">
+      <div class="ch-header">
+        <div class="ch-num">7</div>
+        <div class="ch-titles">
+          <p class="ch-kicker">Vertiefende Beiträge</p>
+          <h2 class="ch-title">Weiterführende Beiträge & Rechtsgrundlagen</h2>
+        </div>
+      </div>
+
+      <div class="related-cards">
+        <a href="https://rechtsanwalt-und-sozialrecht.de/mitwirkungspflichtverletzung/" target="_blank" class="related-card">
+          <p class="related-card-title">Folgen fehlender Mitwirkung (§ 66 SGB I)</p>
+          <p class="related-card-desc">Wann darf die Behörde Leistungen versagen/entziehen? Voraussetzungen, Hinweis- und Fristsetzung, Rechtsfolgen und Rechtsschutz.</p>
+          <span class="related-card-more">Beitrag lesen →</span>
+        </a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/mitwirkungspficht-heilbehandlung/" target="_blank" class="related-card">
+          <p class="related-card-title">Mitwirkungspflicht Heilbehandlung</p>
+          <p class="related-card-desc">Mitwirkungspflichten bei Heilbehandlung nach § 63 SGB I, Grenzen (§ 65) und Folgen (§ 66) fehlender Mitwirkung.</p>
+          <span class="related-card-more">Beitrag lesen →</span>
+        </a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/mitwirkungspflichten-sgb-ii/" target="_blank" class="related-card">
+          <p class="related-card-title">Mitwirkungspflichten im Bürgergeld (SGB II)</p>
+          <p class="related-card-desc">§§ 56–62 SGB II: AU melden, Pflichten Dritter, Datenschutz (§§ 67 ff. SGB X), Versagung/Entziehung (§ 66 SGB I). Mit Checkliste & Muster.</p>
+          <span class="related-card-more">Beitrag lesen →</span>
+        </a>
+      </div>
+
+      <div class="law-strip">
+        <span class="law-strip-label">Rechtsgrundlagen</span>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-20-sgb-x/" target="_blank" class="law-ref">§ 20 SGB X</a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-103-sgg/" target="_blank" class="law-ref">§ 103 SGG</a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-60-sgb-i/" target="_blank" class="law-ref">§§ 60–64 SGB I</a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank" class="law-ref">§ 65 SGB I</a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-66-sgb-i/" target="_blank" class="law-ref">§ 66 SGB I</a>
+        <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-a-sgb-i/" target="_blank" class="law-ref">§ 65a SGB I</a>
+      </div>
+    </div>
+
+    <!-- ── COMMENTS ── -->
+    <div class="comments-section reveal">
+      <h2 class="comments-title">Leserfragen & anwaltliche Einordnung</h2>
+      <p class="comments-sub">21 Fragen zum Thema SGB I – ausgewählte Einordnungen von Rechtsanwalt Nippel</p>
+
+      <div class="comment">
+        <div class="comment-avatar user">N</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">netloy</span><span class="comment-date">09.11.2017</span></div>
+          <div class="comment-text"><p>Ich leide unter diagnostizierter antisozialer Persönlichkeitsstörungen (u.a. auch Hypertonie Stufe 2, Hypertrophy-Herz, Schilddrüsenunterfunktion und Testeron, also hormonelle Störungen mit starken Stimmungsschwankungen). Das heißt, ich kann, wenn ich auch will, kann ich nicht geforderte Aufgaben in dem Maße erfüllen wie Gesunde. Kann ich dann bei Verweigerung der Vorlage von Kontoauszügen sanktioniert werden? Steht übrigens auch im Rentengutachten Erwerbsminderung, welcher der Grundsicherung vorliegt.</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">17.11.2017</span></div>
+          <div class="comment-text"><p>Zunächst würde ich an die „Grenzen der Mitwirkung" gemäß <a href="https://rechtsanwalt-und-sozialrecht.de/tag/§-65-sgb-i/" target="_blank">§ 65 Abs. 1 Nr. 2 SGB I</a> denken. Möglicherweise kann Ihnen die Mitwirkung aus einem wichtigen Grund nicht zugemutet werden.</p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">A</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">Alex N</span><span class="comment-date">23.09.2020</span></div>
+          <div class="comment-text"><p>Ich bin aktuell wegen Erschöpfungssyndrom im Krankenstand. Ursprünglich hatte ich eine Reha zugesagt bekommen (Antritt: 3 Monate vor Ablauf des Krankentagegeldes). Aufgrund Corona habe ich die Reha nun abgesagt. Die Krankenkasse fordert mich jetzt auf die Reha bis 2.10.2020 anzutreten. Konsequenz wäre die Entziehung der Leistungen, sprich des Krankengeldes. Wie kann ich weiterhin argumentieren, um der Reha zu entgehen?</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">29.09.2020</span></div>
+          <div class="comment-text"><p>Ihnen droht, dass die Gewährung von Krankengeld zu Recht wegen mangelnder Mitwirkung auf der Grundlage von § 66 Abs. 2 SGB I versagt werden wird.</p><p>Bei Bewilligung einer Reha ist die Erwartung begründet, dass die Durchführung der bewilligten Reha-Maßnahme eine Besserung des Gesundheitszustands des Versicherten herbeiführen wird. Ob diese Erwartung auch in „Corona-Zeiten" gilt, vermag ich nicht zu beurteilen. Aber – warum sollte dies nicht auch in Corona-Zeiten gelten?</p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">J</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">Jennifer D.</span><span class="comment-date">16.10.2020</span></div>
+          <div class="comment-text"><p>Ich bin im Krankengeldbezug und wurde nun von der Krankenkasse aufgefordert ärztliche Unterlagen einzufordern, da dies die Krankenkasse ohne Erfolg einige Wochen versucht hätte. Ich war in einer stationären Behandlung. Wie soll mir das nun gelingen, wenn die Krankenkasse nicht an die Unterlagen gekommen ist? Mir wurde Mitwirkung genannt und Drohung Einstellung der Leistungen. Frist von 8 Tagen habe ich bekommen.</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">17.10.2020</span></div>
+          <div class="comment-text"><p>Ist der folgende Beitrag für Sie evtl. relevant? <a href="https://rechtsanwalt-und-sozialrecht.de/beendigung-arbeitsunfaehigkeit/" target="_blank">Beendigung der Arbeitsunfähigkeit durch die Krankenversicherung</a></p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">M</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">Mike24</span><span class="comment-date">17.08.2022</span></div>
+          <div class="comment-text"><p>Wenn ein Sachbearbeiter für eine Wohnung eine – von ihm geforderte – Mietbescheinigung erhält, und danach den unterschriebenen Mietvertrag einsehen will, und ohne diese Einsicht die Miete bei der GruSi nicht berücksichtigt, überschreitet dieser nicht Grenzen? Er unterstellt einem, einer Mitwirkungspflicht nicht nachzukommen. Aber aus der Mietbescheinigung gehen doch alle Kosten hervor. Warum „überzieht" dieser Mitarbeiter so?</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">18.08.2022</span></div>
+          <div class="comment-text"><p>Wenn das so geschehen ist wie Sie es darstellen, ist das einfach ein falsches Handeln der Behörde.</p><p>Entscheidet die Behörde aufgrund fehlerhafter Tatsachenermittlungen, sollten Sie den entsprechenden Bescheid einfach entsprechend der Rechtsbehelfsbelehrung angreifen und ausführen, dass der Sachverhalt fehlerhaft ermittelt wurde. Meines Erachtens sollten Sie allerdings auf eine entsprechende Nachfrage der Behörde den Mietvertrag vorlegen.</p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">R</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">RICHARD</span><span class="comment-date">15.12.2022</span></div>
+          <div class="comment-text"><p>Meine Tochter ist Studentin und hat Bafög beantragt. Da sie vermutlich die Kriterien für eine elternunabhängige Förderung nicht erfüllt, hat sie kurze Zeit später bei der zuständigen Wohngeldstelle auch Wohngeld beantragt. Dieser Antrag wurde nun negativ beschieden mit der Begründung fehlender Mitwirkung nach § 66 SGB I i.V.m. § 60 SGB I. Konkret weil Sie keinen Bafög-Ablehnungsbescheid vorlegen konnte, weil dieser noch nicht ergangen ist. Die Wohngeldstelle war über diesen Umstand fristgerecht informiert. Was tun?</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">16.12.2022</span></div>
+          <div class="comment-text"><p>Nach § 20 Abs. 2 Nr. 1 WoGG besteht kein Anspruch, wenn Leistungen zur Förderung der Ausbildung nach dem Bundesausbildungsförderungsgesetz dem Grunde nach in Frage kommen. Das BAföG ist das speziellere Gesetz und schließt die Anwendung anderer Förderungen weitgehend aus.</p><p>Das zuvor Ausgeführte wäre m. E. die richtige Begründung für die Ablehnung – eine fehlende Mitwirkung „eigentlich" nicht.</p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">A</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">Angela</span><span class="comment-date">30.07.2023</span></div>
+          <div class="comment-text"><p>Ich bin Bezieher von „Grundsicherung im Alter" nach SGB XII und soll unter Androhung der Verletzung der Mitwirkungspflicht nach § 60 SGB I bis zum 15.8.23 einen Antrag auf Wohngeld stellen, da hier § 2 SGB XII Nachrang der Sozialhilfe greife. Außerdem wird mir mitgeteilt, dass die Leistungen bis zum 30.8.23 befristet werden. Greift die Mitwirkungspflicht in meinem Fall, denn ich soll ja in Wirklichkeit aus dem System der Grundsicherung im Alter ausscheiden. Kann ich in das System Wohngeld gezwungen werden?</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">03.08.2023</span></div>
+          <div class="comment-text"><p>„Eigentlich" können Sie durch den Bezug von Wohngeld nicht schlechter als beim Bezug von Leistungen nach dem SGB XII stehen. Darauf ist „eigentlich" die gesamte Gesetzessystematik ausgerichtet. Die Anspruchshöhe beim Wohngeld müsste höher sein als bei der Grundsicherung – dies gilt insbesondere nach den jüngsten Änderungen zum Wohngeld, bei der auch die Betriebskosten bei der Berechnung berücksichtigt werden müssen.</p><p>Aber: Das Bundessozialgericht entschied im Hinblick auf § 2 Abs. 1 SGB XII, dass § 2 SGB XII im Hinblick auf das Wohngeld keine Ausschlussnorm ist (vgl. <a href="https://www.bsg.bund.de/SharedDocs/Entscheidungen/DE/2021/2021_03_23_B_08_SO_02_20_R.html" target="_blank">BSG, Urteil vom 23. März 2021, B 8 SO 2/20 R</a>).</p></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-avatar user">M</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name">Michaela</span><span class="comment-date">03.06.2024</span></div>
+          <div class="comment-text"><p>Meine Eltern sind Bezieher „Grundsicherung im Alter". Diese wird Ihnen seit 2015 gewährt, inkl. Zahlung der Mietkosten. Leider wurde die Miete Ende letztes Jahr erhöht. Das Amt hat meine Eltern daher mit einer Frist von 6 Monaten zur Senkung der Mietkosten bis zum 30.06.2024 aufgefordert. Meine Eltern sind krank und nicht umzugsfähig – ein Arzt stellt eine entsprechende Stellungnahme aus. Das Amt fordert nun bis zum 10.06.2024 konkrete Nachweise über die Wohnungssuche und droht mit dem Versagen von Leistungen gemäß § 66 SGB I. Kann das Amt meine Eltern zur Wohnungssuche zwingen?</p></div>
+        </div>
+      </div>
+      <div class="comment reply">
+        <div class="comment-avatar ra">SN</div>
+        <div class="comment-body">
+          <div class="comment-meta"><span class="comment-name ra-name">Rechtsanwalt S. Nippel</span><span class="comment-badge">RA</span><span class="comment-date">05.06.2024</span></div>
+          <div class="comment-text"><p>Ihre Eltern haben tatsächlich eine Mitwirkungspflicht. Bedarfe für Unterkunft und Heizung werden nur in Höhe der tatsächlichen Aufwendungen anerkannt, soweit diese angemessen sind (§ 35 Abs. 1 S. 1 SGB XII). Eine Aufforderung zur Kostensenkung durch Wohnungswechsel soll erfolgen, wenn die Kosten nicht angemessen sind – Voraussetzung ist aber, dass der Wohnungswechsel möglich und zumutbar ist (§ 35 Abs. 3 S. 2 SGB XII).</p><p>Jedenfalls kann das Amt Ihre Eltern nicht zwingen, umzuziehen. Nach Ablauf der sechs Monate kann das Amt nur den Ersatz der Kosten für die Unterkunft auf die angemessenen Kosten begrenzen – sofern die gesetzlichen Voraussetzungen erfüllt sind.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-toc">
+      <p class="sb-toc-label">Inhalt dieses Beitrags</p>
+      <ul class="sb-toc-list">
+        <li><a href="#regelungen"><span class="n">1</span>Wo sind die Pflichten geregelt?</a></li>
+        <li><a href="#mitwirkungspflichten"><span class="n">2</span>Welche Pflichten gibt es?</a></li>
+        <li><a href="#geltungsbereich"><span class="n">3</span>Grenzen der Mitwirkung</a></li>
+        <li><a href="#folgen"><span class="n">4</span>Rechtsfolgen bei Verletzung</a></li>
+        <li><a href="#aufwendungen"><span class="n">5</span>Aufwendungsersatz</a></li>
+        <li><a href="#faq"><span class="n">6</span>Häufige Fragen</a></li>
+        <li><a href="#weiteres"><span class="n">7</span>Weiterführende Beiträge</a></li>
+      </ul>
+    </div>
+    <div class="sb-nav-box">
+      <p class="sb-nav-label">Einordnung</p>
+      <div class="sb-nav-links">
+        <a href="allgemeines-sozialrecht.html#sgb-i">← SGB I – Allgemeiner Teil</a>
+        <a href="allgemeines-sozialrecht.html">Allgemeines Sozialrecht</a>
+        <a href="sozialrecht.html">Sozialrecht-Übersicht</a>
+      </div>
+    </div>
+    <div class="sb-cta">
+      <p class="sb-cta-gold">Persönliche Beratung</p>
+      <p>Konkrete Fragen zu Mitwirkungspflichten oder einem laufenden Verfahren? Rechtsanwalt Nippel berät Sie persönlich.</p>
+      <a href="index.html#contact">Jetzt Kontakt aufnehmen</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">Rechtsanwalt Sönke Nippel</div>
+    <div class="f-sub">Kanzlei in Remscheid · Sozialrecht · Mietrecht · Verwaltungsrecht</div>
+  </div>
+  <div class="f-links">
+    <a href="allgemeines-sozialrecht.html">← Allgemeines Sozialrecht</a>
+    <a href="sozialrecht.html">Sozialrecht</a>
+    <a href="index.html">Zur Kanzlei</a>
+    <a href="https://ra-soenke-nippel.de/impressum/" target="_blank">Impressum</a>
+    <a href="https://ra-soenke-nippel.de/datenschutzerklaerung/" target="_blank">Datenschutz</a>
+  </div>
+</footer>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(e => e.forEach(x => {
+  if(x.isIntersecting){ x.target.classList.add('visible'); obs.unobserve(x.target); }
+}), {threshold:.06});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Active ToC
+const chapters = document.querySelectorAll('.chapter');
+const tocLinks = document.querySelectorAll('.sb-toc-list a');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      tocLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-toc-list a[href="#${e.target.id}"]`);
+      if(a) a.classList.add('active');
+    }
+  });
+}, {threshold:.25, rootMargin:'-64px 0px 0px 0px'});
+chapters.forEach(c => cObs.observe(c));
+
+// FAQ toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
